@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Awign — いつもの家事を撮影する在宅ワーク（マイナビグループ）</title>
+<meta name="claude:search" content="Playful Japanese landing page for a home video-recording side job: an animated robot mascot, a five-step how-to-start guide, a supported-phone checker, OK and not-OK example clips, pay dates and an FAQ, in Japanese and English." />
+<meta name="description" content="スマホを頭につけて、いつもの家事を一人称視点で撮影する在宅ワーク。顔出し・声なし・経験不要・登録無料。審査で承認された撮影1時間ごとに報酬。Awign（マイナビグループ）日本プログラム。" />
+<meta name="theme-color" content="#FFF7E8" />
+<meta property="og:title" content="あなたの家事が、ロボットの先生に。— Awign" />
+<meta property="og:description" content="スマホを頭につけて、いつもの家事を撮るだけ。顔出し・声なし・登録無料。" />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="pop.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="shell nav__in">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="Awign" /></a>
+    <div class="nav__links">
+      <a href="#steps" data-i18n="navSteps"></a>
+      <a href="#pay" data-i18n="navPay"></a>
+      <a href="#faq" data-i18n="navFaq"></a>
+    </div>
+    <div class="nav__tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="l-ja" class="on" lang="ja">JA</button>
+        <button type="button" id="l-en" lang="en">EN</button>
+      </div>
+      <a class="pbtn pbtn--sm" href="join.html" data-track="cta_nav"><span data-i18n="navCta"></span></a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="shell hero__in">
+      <div class="hero__copy">
+        <span class="kicker" data-i18n="heroKicker"></span>
+        <h1 id="hero-title"></h1>
+        <p class="hero__lede" data-i18n="heroLede"></p>
+        <div class="badges" id="badges"></div>
+        <div class="hero__cta">
+          <a class="pbtn" href="join.html" data-track="cta_hero"><span data-i18n="heroCta"></span><span id="arrow1"></span></a>
+          <a class="pbtn pbtn--white" href="#steps"><span data-i18n="heroCta2"></span></a>
+        </div>
+        <p class="hero__note" data-i18n="heroNote"></p>
+      </div>
+      <div class="stage" aria-hidden="false">
+        <div class="stage__ring"></div>
+        <div class="stage__sun"></div>
+        <div class="float float--1" data-icon="pan"></div>
+        <div class="float float--2" data-icon="shirt"></div>
+        <div class="float float--3" data-icon="plate"></div>
+        <div class="float float--4" data-icon="spray"></div>
+        <div class="bubble" data-i18n="bubbleHero"></div>
+        <div id="m-hero"></div>
+      </div>
+    </div>
+    <svg class="wave-edge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q 60 0 120 30 T 240 30 T 360 30 T 480 30 T 600 30 T 720 30 T 840 30 T 960 30 T 1080 30 T 1200 30 T 1320 30 T 1440 30 V60 H0Z" fill="#1D2550"/></svg>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+  <!-- ================= WHY + PERKS ================= -->
+  <section class="sec" id="why">
+    <div class="shell">
+      <div class="why">
+        <div class="why__art rv">
+          <div class="bubble" data-i18n="bubbleWhy"></div>
+          <div class="book" data-icon="book"></div>
+          <div id="m-why"></div>
+        </div>
+        <div class="rv">
+          <span class="kicker" data-i18n="whyKicker"></span>
+          <h2 data-i18n="whyTitle"></h2>
+          <p class="body" data-i18n="whyBody"></p>
+        </div>
+      </div>
+      <div class="perks" id="perks"></div>
+    </div>
+  </section>
+
+  <!-- ================= STEPS ================= -->
+  <section class="sec sec--paper" id="steps">
+    <div class="shell">
+      <div class="head rv">
+        <span class="kicker" data-i18n="stepsKicker"></span>
+        <h2 data-i18n="stepsTitle"></h2>
+        <p data-i18n="stepsBody"></p>
+      </div>
+      <div class="steps-wrap">
+        <div class="rv">
+          <div class="progress"><span id="prog-n">1/5</span><span class="progress__bar"><span class="progress__fill" id="prog-fill"></span></span></div>
+          <ol class="steps" id="steps-list"></ol>
+        </div>
+        <div class="steps-side rv">
+          <div class="videocard">
+            <video id="v-app" controls playsinline preload="metadata"></video>
+            <p data-i18n="appVideoCap"></p>
+          </div>
+          <div id="m-steps"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIPS + EXAMPLES ================= -->
+  <section class="sec" id="tips">
+    <div class="shell">
+      <div class="head head--c rv">
+        <span class="kicker" data-i18n="tipsKicker"></span>
+        <h2 data-i18n="tipsTitle"></h2>
+        <p data-i18n="tipsBody"></p>
+      </div>
+      <div class="tips" id="tips-list"></div>
+      <div class="tips-note rv">
+        <div id="m-tips"></div>
+        <div class="bubble" data-i18n="bubbleTips"></div>
+      </div>
+
+      <div class="ex rv">
+        <div class="ex__top">
+          <h3 data-i18n="exTitle"></h3>
+          <div class="toggle" id="ex-toggle" role="tablist">
+            <span class="pill"></span>
+            <button type="button" class="on" data-k="good" role="tab"><span data-i18n="exTabGood"></span></button>
+            <button type="button" data-k="bad" role="tab"><span data-i18n="exTabBad"></span></button>
+          </div>
+        </div>
+        <div class="clips" id="clips"></div>
+        <p class="ex__note" id="ex-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PHONE CHECKER ================= -->
+  <section class="sec sec--sun" id="phone">
+    <div class="shell checker">
+      <div class="rv">
+        <span class="kicker" data-i18n="phoneKicker"></span>
+        <h2 data-i18n="phoneTitle"></h2>
+        <p class="intro" data-i18n="phoneBody"></p>
+        <div class="brands" id="brands"></div>
+        <div class="models" id="models"></div>
+      </div>
+      <div class="verdict rv" id="verdict" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= PAY ================= -->
+  <section class="sec sec--blue" id="pay">
+    <div class="shell">
+      <div class="head head--c rv">
+        <span class="kicker" style="color:var(--ink)" data-i18n="payKicker"></span>
+        <h2 data-i18n="payTitle"></h2>
+        <p data-i18n="payBody"></p>
+      </div>
+      <div class="pay">
+        <div class="paycard rv">
+          <div class="big" data-i18n="payRate"></div>
+          <p class="sub" data-i18n="payRateSub"></p>
+          <span class="chip" data-i18n="payRateSoon"></span>
+          <ol class="flow" id="flow"></ol>
+        </div>
+        <div class="paycard rv">
+          <div class="cycles" id="cycles"></div>
+          <p class="today" id="today"></p>
+        </div>
+        <div class="paycard rv">
+          <div class="mount">
+            <div data-icon="mount"></div>
+            <h3 data-i18n="mountTitle"></h3>
+          </div>
+          <p class="sub" style="margin-top:12px" data-i18n="mountBody"></p>
+        </div>
+      </div>
+      <p class="paynote rv" data-i18n="payNote"></p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="sec" id="faq">
+    <div class="shell">
+      <div class="head head--c rv">
+        <span class="kicker" data-i18n="faqKicker"></span>
+        <h2 data-i18n="faqTitle"></h2>
+      </div>
+      <div class="faq rv" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= END CTA ================= -->
+  <section class="sec sec--paper end">
+    <div class="shell">
+      <h2 class="rv" data-i18n="endTitle"></h2>
+      <p class="rv" data-i18n="endBody"></p>
+      <a class="pbtn rv" href="join.html" data-track="cta_end"><span data-i18n="heroCta"></span><span id="arrow2"></span></a>
+      <div class="end__art">
+        <div id="m-end"></div>
+        <div class="bubble" data-i18n="bubbleEnd"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="foot__top">
+      <div>
+        <a class="brand" href="#top"><img src="assets/logo.png" alt="Awign" height="22" style="height:22px" /></a>
+        <p class="foot__tag" data-i18n="footTag"></p>
+      </div>
+      <div>
+        <h4 data-i18n="footProgram"></h4>
+        <ul>
+          <li><a href="#steps" data-i18n="fSteps"></a></li>
+          <li><a href="#tips" data-i18n="fTips"></a></li>
+          <li><a href="#pay" data-i18n="fPay"></a></li>
+          <li><a href="#faq" data-i18n="fQuestions"></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footCompany"></h4>
+        <ul>
+          <li><a id="f-about" target="_blank" rel="noopener" data-i18n="fAbout"></a></li>
+          <li><a id="f-official" target="_blank" rel="noopener" data-i18n="fOfficial"></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footSupport"></h4>
+        <ul>
+          <li><a href="join.html" data-i18n="fJoin"></a></li>
+          <li><a href="privacy.html" data-i18n="fPrivacy"></a></li>
+          <li><a href="terms.html" data-i18n="fTerms"></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot__bar"><span data-i18n="footRights"></span></div>
+</footer>
+
+<div class="mcta" id="mcta"><a class="pbtn" href="join.html" data-track="cta_sticky"><span data-i18n="heroCta"></span><span id="arrow3"></span></a></div>
+
+<script src="i18n.js"></script>
+<script src="icons.js"></script>
+<script src="mascot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

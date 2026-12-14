@@ -1,0 +1,97 @@
+/* Registration page (join.html) — uses pop.css tokens */
+:root {
+  --tx: var(--ink); --tx-2: var(--ink-2); --tx-3: var(--ink-3);
+  --brand: var(--blue); --brand-2: var(--blue); --brand-soft: var(--sky);
+  --good: var(--mint); --good-soft: var(--mint-soft); --bad: var(--red); --bad-soft: var(--sakura-soft);
+}
+.join { max-width: 640px; padding-block: 28px 64px; }
+.join h1 { font-size: clamp(28px, 6vw, 40px); margin-bottom: 10px; }
+.join__lede { color: var(--tx-2); font-size: 15.5px; line-height: 1.7; margin: 0 0 22px; }
+
+/* mascot greeting */
+.jhello { display: flex; align-items: flex-end; gap: 6px; margin-bottom: 6px; }
+.jhello .mascot { width: 96px; flex: none; }
+.jhello .bubble { position: relative; margin-bottom: 52px; font-size: 15px; }
+.jhello .bubble::after { left: -9.5px; bottom: 14px; transform: rotate(135deg); }
+
+/* progress */
+.jsteps { list-style: none; margin: 0 0 24px; padding: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--tx-3); font-family: var(--f-round); }
+.jsteps li { display: flex; align-items: center; gap: 8px; }
+.jsteps li span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 14px; border: var(--bw) solid var(--ink); background: var(--paper); color: var(--ink); }
+.jsteps li b { font-weight: 900; }
+.jsteps li.on { color: var(--tx); }
+.jsteps li.on span { background: var(--blue); color: #fff; }
+.jsteps li.ok span { background: var(--mint); color: #fff; }
+.jsteps .bar { flex: 1; height: 0; border-top: var(--bw) dashed var(--ink); max-width: 90px; opacity: .4; }
+
+/* card + fields */
+.jcard { background: var(--paper); border: var(--bw) solid var(--ink); border-radius: var(--r-lg); box-shadow: var(--pop); padding: clamp(18px, 4.5vw, 32px); }
+.jf { border: 0; margin: 0 0 24px; padding: 0; min-width: 0; }
+.jf > label:not(.jcheck), .jf > legend { display: flex; align-items: flex-start; gap: 8px; font-family: var(--f-round); font-weight: 900; font-size: 16px; line-height: 1.5; margin-bottom: 8px; padding: 0; }
+.jf em { flex: none; white-space: nowrap; margin-top: 2px; font-style: normal; font-family: var(--f-body); font-size: 11px; font-weight: 700; color: #fff; background: var(--red); border: 1.5px solid var(--ink); border-radius: 999px; padding: 1px 8px; }
+.jf em.opt { color: var(--ink-2); background: var(--cream); }
+.jf input[type="text"], .jf input[type="email"], .jf input[type="tel"], .jf select {
+  width: 100%; font: inherit; font-size: 16px; /* 16px stops iOS zoom */
+  color: var(--tx); background: var(--cream); border: 2px solid var(--ink); border-radius: 14px;
+  padding: 13px 14px; outline: none; transition: box-shadow .15s, background .15s; appearance: none; -webkit-appearance: none;
+}
+.jf select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D2550' stroke-width='2.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; padding-right: 40px; }
+.jf input::placeholder { color: var(--tx-3); }
+.jf input:focus, .jf select:focus { background-color: var(--paper); box-shadow: 3px 3px 0 var(--blue); }
+.jhint { margin: 7px 0 0; font-size: 13px; color: var(--tx-3); line-height: 1.6; }
+.jerr { display: none; margin: 7px 0 0; font-size: 13px; font-weight: 700; color: var(--bad); }
+.jf.is-bad .jerr { display: block; }
+.jf.is-bad input, .jf.is-bad select { border-color: var(--bad); background: var(--sakura-soft); }
+.jf.is-bad .jopt, .jf.is-bad .jcheck { border-color: var(--bad); }
+
+/* radio cards */
+.jopts { display: grid; gap: 8px; }
+.jopt, .jcheck { display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px; border: 2px solid var(--ink); border-radius: 14px; cursor: pointer; background: var(--paper); line-height: 1.5; font-size: 15px; font-weight: 500; transition: background .15s, box-shadow .15s, transform .12s; }
+.jopt:hover, .jcheck:hover { background: var(--cream); }
+.jopt:has(input:checked), .jcheck:has(input:checked) { background: var(--sky); box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); }
+.jopt input, .jcheck input { margin: 2px 0 0; width: 20px; height: 20px; flex: none; accent-color: var(--blue); }
+.jagree { display: grid; gap: 8px; }
+.jagree > legend { margin-bottom: 8px; }
+.jcheck { font-size: 14px; color: var(--tx-2); }
+.jcheck a { color: var(--blue); font-weight: 700; }
+
+.jsubmit { width: 100%; min-height: 60px; font-size: 18px; white-space: normal; }
+.jsubmit:disabled { opacity: .6; cursor: progress; transform: none; }
+
+.jnote { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; color: var(--tx-2); background: var(--sun-soft); border: 2px solid var(--ink); border-radius: 14px; padding: 12px 14px; margin: 0 0 18px; }
+.jnote svg { width: 20px; height: 20px; flex: none; color: var(--ink); }
+.jnote--bad { background: var(--sakura-soft); color: var(--red); margin: 14px 0 0; font-weight: 700; }
+.jnote[hidden] { display: none; }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* done */
+.jdone { text-align: center; position: relative; overflow: hidden; }
+.jdone .mascot { width: 140px; margin: 0 auto 6px; }
+.jline { width: 100%; min-height: 60px; font-size: 18px; white-space: normal; }
+.jqr { display: flex; gap: 18px; align-items: center; text-align: left; margin: 20px 0; padding: 16px; border: 2px dashed var(--ink); border-radius: 18px; background: var(--cream); }
+.jqr img { width: 132px; height: 132px; background: #fff; border-radius: 12px; padding: 8px; flex: none; border: 2px solid var(--ink); }
+.jqr b { display: block; margin-bottom: 4px; font-family: var(--f-round); }
+.jqr p { margin: 0; font-size: 14px; color: var(--tx-2); line-height: 1.6; }
+.jqr .jid { margin-top: 8px; font-family: ui-monospace, Menlo, monospace; color: var(--tx); }
+.jnext { text-align: left; margin: 0 0 22px; padding-left: 1.4em; display: grid; gap: 8px; font-size: 15px; line-height: 1.6; color: var(--tx-2); }
+.jnext li::marker { color: var(--blue); font-weight: 900; }
+.jback { width: 100%; white-space: normal; }
+.jlink { margin-top: 14px; background: none; border: 0; color: var(--tx-3); font: inherit; font-size: 13.5px; text-decoration: underline; cursor: pointer; }
+.jdone .confetti { position: absolute; inset: 0; pointer-events: none; }
+
+/* contact */
+.jcontact { margin-top: 26px; padding: 18px 20px; border: 2px dashed rgba(29, 37, 80, .35); border-radius: 18px; font-size: 14px; color: var(--tx-2); line-height: 1.7; }
+.jcontact b { color: var(--tx); font-family: var(--f-round); }
+.jcontact p { margin: 4px 0 0; }
+.jcontact a { color: var(--blue); font-weight: 700; text-decoration: none; word-break: break-all; }
+.jmuted { color: var(--tx-3); font-size: 12.5px; }
+
+.foot--mini { padding: 0; }
+.foot--mini .foot__bar { margin-top: 0; border-top: 0; }
+.foot--mini a { text-decoration: underline; }
+
+@media (max-width: 420px) {
+  .jqr { flex-direction: column; text-align: center; }
+  .jqr img { width: 168px; height: 168px; }
+}
